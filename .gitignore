@@ -1,0 +1,33 @@
+# Variables de entorno y secretos (NUNCA subir)
+.env
+.env.*
+!.env.example
+
+# Entorno virtual de Python
+.venv/
+venv/
+env/
+
+# Caché y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Caché de herramientas de prueba / linters
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos internos de Google ADK / logs / bases locales
+.adk/
+*.db
+*.sqlite3
+*.log
+
+# Configuraciones locales de editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
