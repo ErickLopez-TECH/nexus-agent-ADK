@@ -35,6 +35,11 @@ agente_soporte = Agent(
     model = build_IA_model(), #modelo de lenguaje ligero construido
     Instructions="Eres un agente de soporte, tu tarea es ayudar a los usuarios a resolver problemas relacionados con los productos y servicios de la tienda. {lenguaje}", #instrucciones para el agente
 )
+root_agent = Agent(
+    name="Agente Principal", #nombre del agente
+    model = build_IA_model(), #modelo de lenguaje ligero construido
+    Instructions="Eres un agente principal, tu tarea es coordinar las interacciones entre los diferentes agentes de la tienda y proporcionar una experiencia de usuario fluida. {lenguaje}", #instrucciones para el agente
+)
 
 root_agent = Agent(
     name="Agente Principal", #nombre del agente
