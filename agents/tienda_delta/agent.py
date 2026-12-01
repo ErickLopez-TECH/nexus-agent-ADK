@@ -4,7 +4,8 @@ from dotenv import load_dotenv
 import litellm
 from google.adk.agents import Agent
 from google.adk.models.lite_llm import LiteLlm
-from .tools import buscar_productos
+from .deciderAgent import DeciderAgent
+from .tools import buscar_productos, crear_pedido, consultar_pedido
 
 # Cargar variables desde ~/GOOGLE-ADK-AGENT/.env
 env_path = Path(__file__).resolve().parents[2] / ".env"
@@ -52,7 +53,9 @@ litellm.completion = _completion_limpio
 IA_MODEL_NAME = "groq/openai/gpt-oss-20b"
 LENGUAJE = (
     "Responde de manera clara y concisa, y ofrece opciones relevantes "
+    "Consulta la base de datos para brindar datos reales "
     "según las preferencias del usuario."
+    "Eres un asistente experto en la tienda Delta, especializado en productos tecnológicos y electrónicos."
 )
 
 
@@ -69,8 +72,10 @@ agente_catalogo = Agent(
     model=build_ia_model(),
     description="Consulta productos, precios, características y disponibilidad.",
     instruction=(
-        "Eres un agente de catálogo de productos. Ayuda a encontrar productos "
-        f"y da información detallada. {LENGUAJE}"
+    "Eres el catálogo de Tienda Delta. Si piden algo general sin especificar, pregunta qué "
+    "categoría o tipo buscan (o si quieren ver todo). Usa buscar_productos o "
+    "listar_todo_el_catalogo y responde SOLO con los datos devueltos (SKU, nombre, precio, "
+    f"stock). Nunca inventes productos. {LENGUAJE}"
     ),
     tools=[buscar_productos],
 )
@@ -84,6 +89,7 @@ agente_pedidos = Agent(
         "Eres un agente de pedidos. Ayuda a realizar pedidos y consultar su estado. "
         f"{LENGUAJE}"
     ),
+    tools=[crear_pedido, consultar_pedido],
 )
 
 # Agente especialista en soporte técnico y garantías
@@ -97,14 +103,14 @@ agente_soporte = Agent(
     ),
 )
 
+
+
 # Agente principal que coordina y delega a los subagentes
-root_agent = Agent(
+root_agent = DeciderAgent(
     name="agente_principal",
-    model=build_ia_model(),
-    description="Coordina la tienda y delega al subagente correspondiente.",
-    instruction=(
-        "Eres el agente principal de la tienda. Delega a agente_catalogo, "
-        f"agente_pedidos o agente_soporte según lo que pida el usuario. {LENGUAJE}"
-    ),
+    description="Decide sin LLM en casos directos y delega al subagente correcto.",
+    agente_catalogo=agente_catalogo,
+    agente_pedidos=agente_pedidos,
+    agente_soporte=agente_soporte,
     sub_agents=[agente_catalogo, agente_pedidos, agente_soporte],
 )
