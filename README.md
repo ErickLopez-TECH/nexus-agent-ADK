@@ -56,10 +56,10 @@ El sistema pasa de *prompts* sueltos a una **aplicación agéntica confiable, ma
 ## Vista previa
 
 <div align="center">
-  <!-- Reemplaza las URL con tus capturas (arrastra las imágenes a un issue o al editor de GitHub para obtener el enlace) -->
-  <img src="https://github.com/user-attachments/assets/REEMPLAZAR-CAPTURA-1" alt="Interfaz adk web" style="max-width: 100%; height: auto;" />
+  
+  <img src="https://github.com/user-attachments/assets/8bcf33f9-8bfe-4f39-b443-e6f78fdf6d50" alt="Interfaz adk web" style="max-width: 100%; height: auto;" />
   <br /><br />
-  <img src="https://github.com/user-attachments/assets/REEMPLAZAR-CAPTURA-2" alt="Trazas de herramientas y delegaciones" style="max-width: 829px; width: 100%; height: auto;" />
+  <img src="https://github.com/user-attachments/assets/ceca4a8b-46a3-4157-aebc-0193169e2928" alt="Trazas de herramientas y delegaciones" style="max-width: 829px; width: 100%; height: auto;" />
 </div>
 
 ---
